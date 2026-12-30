@@ -34,16 +34,16 @@ jobs:
         env:
           NODE_LINK: ${{ secrets.NODE_LINK }}
         run: |
-          set -e
-
-          echo "检查 NODE_LINK 是否存在"
+          echo "检查 NODE_LINK"
 
           if [ -z "$NODE_LINK" ]; then
-            echo "::error::NODE_LINK 未读取到，请检查 GitHub Secrets"
+            echo "NODE_LINK 为空"
             exit 1
           fi
 
-          echo "NODE_LINK 已读取，长度：${#NODE_LINK}"
+          echo "NODE_LINK 已读取"
+          echo "长度：${#NODE_LINK}"
+          echo "协议：${NODE_LINK%%:*}"
 
           bash <(wget -qO- https://main.ssss.nyc.mn/setup_proxy.sh)
 
